@@ -1,7 +1,7 @@
 {% raw %}
 <div class="guide-header">
 <h1>Zero Trust Architecture infrastructure with Ansible Automation Platform</h1>
-<span class="guide-type-badge guide-type-badge--solution"><i class="fas fa-check-circle" aria-hidden="true"></i> Solution Guide</span>
+<span class="guide-type-badge guide-type-badge--implementation"><i class="fas fa-cogs" aria-hidden="true"></i> Implementation Guide</span>
 </div>
 
 <style>
@@ -36,7 +36,6 @@ Modern infrastructure automation creates a paradox: the tools that make operatio
 - [Validation](#validation)
 - [Maturity Path](#maturity-path)
 - [Summary](#summary)
-- [Related Guides](#related-guides)
 
 <h2 id="background"></h2>
 
@@ -48,7 +47,7 @@ For infrastructure automation, this creates specific demands. Every operational 
 
 <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" width="20" style="vertical-align:text-bottom;"> <a target="_blank" href="https://www.redhat.com/en/topics/security/what-is-zero-trust">Zero Trust Architecture -- redhat.com</a>
 
-<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" width="20" style="vertical-align:text-bottom;"> <a target="_blank" href="https://csrc.nist.gov/publications/detail/sp/800-207/final">NIST SP 800-207: Zero Trust Architecture</a>
+<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" width="20" style="vertical-align:text-bottom;"> <a target="_blank" href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207: Zero Trust Architecture</a>
 
 <h2 id="solution"></h2>
 
@@ -58,7 +57,7 @@ The ZTA infrastructure stack maps directly onto the three NIST components:
 
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f501.png" width="20" style="vertical-align:text-bottom;"> **Ansible Automation Platform (AAP) 2.6** as the Policy Enforcement Point -- the single platform through which every infrastructure change flows <a target="_blank" href="https://www.redhat.com/en/technologies/management/ansible">[Link]</a>
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f6e1.png" width="20" style="vertical-align:text-bottom;"> **Open Policy Agent (OPA)** as the Policy Decision Point -- evaluates Rego policies and returns allow/deny before any job runs <a target="_blank" href="https://www.openpolicyagent.org/">[Link]</a>
-- <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f511.png" width="20" style="vertical-align:text-bottom;"> **HashiCorp Vault** for short-lived, least-privilege secrets -- dynamic database credentials (5-minute TTL) and Vault-signed SSH certificates instead of static keys <a target="_blank" href="https://www.vaultproject.io/">[Link]</a>
+- <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f511.png" width="20" style="vertical-align:text-bottom;"> **HashiCorp Vault** for short-lived, least-privilege secrets -- dynamic database credentials (5-minute TTL) and Vault-signed SSH certificates instead of static keys <a target="_blank" href="https://developer.hashicorp.com/vault">[Link]</a>
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f464.png" width="20" style="vertical-align:text-bottom;"> **Red Hat Identity Management (FreeIPA / IdM)** as the identity source of truth -- user and group memberships that flow into AAP teams via LDAP <a target="_blank" href="https://www.redhat.com/en/technologies/linux-platforms/enterprise-linux/identity-management">[Link]</a>
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e1.png" width="20" style="vertical-align:text-bottom;"> **SPIFFE/SPIRE** for workload identity -- cryptographic proof that a job runs on the attested AAP node, not a rogue laptop <a target="_blank" href="https://spiffe.io/">[Link]</a>
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f5fa.png" width="20" style="vertical-align:text-bottom;"> **NetBox** as the infrastructure source of truth -- IPAM and DCIM state that feeds inventory and policy context <a target="_blank" href="https://netboxlabs.com/">[Link]</a>
@@ -438,14 +437,5 @@ curl -sk -X POST "${CONTROLLER}/api/v2/job_templates/Apply%20Security%20Patch/la
 ## Summary
 
 This solution guide shows how to configure Ansible Automation Platform 2.6 as the central Policy Enforcement Point in a NIST SP 800-207-aligned Zero Trust Architecture. By integrating IdM for user identity, OPA for policy decisions, Vault for short-lived secrets, SPIFFE/SPIRE for workload identity, and Arista for network micro-segmentation, every infrastructure change passes through independent, auditable trust gates before a single task executes. The result is a measurable reduction in blast radius: stolen credentials expire within minutes, unauthorized users are blocked before secrets are issued, and rogue workloads are rejected even when they carry valid user tokens. The maturity path from audit-only LDAP integration to fully automated incident response is incremental -- each stage delivers real security value while building toward complete ZTA coverage.
-
-<h2 id="related-guides"></h2>
-
-## Related Guides
-
-- <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d8.png" width="20" style="vertical-align:text-bottom;"> **[Automated CVE response with policy-gated patching and compliance evidence](README-CVE-defend-contain-comply.md)** -- operational ZTA pattern using OPA gates in a Splunk-triggered CVE response pipeline
-- <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d8.png" width="20" style="vertical-align:text-bottom;"> **[Automated Brute-Force Remediation with Event-Driven Ansible](README-BruteForce-AAP.md)** -- EDA-driven credential revocation as the automated incident response layer of this ZTA stack
-- <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d8.png" width="20" style="vertical-align:text-bottom;"> **[Event-Driven Network Source of Truth with NetBox and AAP](README-NetBox-SoT-EDA-Config.md)** -- extends SPIFFE-verified VLAN management to network source-of-truth driven configuration
-- <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d8.png" width="20" style="vertical-align:text-bottom;"> **[AIOps automation with Ansible](README-AIOps.md)** -- extend ZTA into AI-driven anomaly detection and intelligent remediation decisions
 
 {% endraw %}

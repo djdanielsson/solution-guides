@@ -295,16 +295,10 @@ target_host : ok=3    changed=1    unreachable=0    failed=0    skipped=0
 | **Walk** | Connect AAP MCP so the assistant can launch approved job templates; human reviews and approves each execution |
 | **Run** | Fully automated pipeline: compliance scan triggers Lightspeed lookup, AAP patches affected systems within policy-defined maintenance windows, results feed back to Lightspeed for verification |
 
-## Related Guides
-
-- [AIOps automation with Ansible](README-AIOps.md) -- the foundational AIOps reference architecture this guide extends
-- [AI Infrastructure automation with Ansible](README-IA.md) -- deploy the AI backend used by Lightspeed
-- [Unlock AIOps with ServiceNow LEAP and Ansible MCP server](README-AIOps-ServiceNow.md) -- MCP-driven remediation with ServiceNow ITSM integration
-
 ## Sources
 
 - <a target="_blank" href="https://www.redhat.com/en/technologies/management/ansible">Red Hat Ansible Automation Platform</a>
 - <a target="_blank" href="https://console.redhat.com">Red Hat Lightspeed (Insights)</a>
-- <a target="_blank" href="https://access.redhat.com/security/cve/CVE-2024-6174">CVE-2024-6174 Advisory</a>
+- <a target="_blank" href="https://access.redhat.com/security/cve/cve-2024-6174">CVE-2024-6174 Advisory</a>
 - <a target="_blank" href="https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/virtualization/">OpenShift Virtualization Documentation</a>
 {% endraw %}

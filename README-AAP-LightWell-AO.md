@@ -35,7 +35,6 @@ Security operations teams face a persistent gap: vulnerability scanners surface 
 - [Validation](#validation)
 - [Maturity Path](#maturity-path)
 - [Summary](#summary)
-- [Related Guides](#related-guides)
 
 ## Background
 
@@ -63,6 +62,12 @@ What makes up this solution?
 | **Security Operations Engineer** | Manually triaging CVEs, SSH-ing into hosts to check package versions, coordinating with DevOps for container rebuilds | Single-pipeline automation: CVE in → patched host and container out, with an AAP job history as audit trail |
 | **Platform / DevOps Lead** | Container image vulnerabilities discovered post-deployment, manual rebuild coordination | Automatic container rebuild triggered by the same pipeline, with CI/CD and GitOps paths both supported |
 | **CISO / Security Director** | Unable to show mean-time-to-remediation (MTTR) for critical CVEs; no quantified coverage across SBOMs | Measurable pipeline execution times per CVE, RHTPA SBOM coverage as the baseline, and AAP job completion as remediation evidence |
+
+### Recommended Demos
+
+Interactive walkthrough of the Lightwell CI/CD path -- CVE dependency fix through Gitea rebuild with Ansible Automation Platform:
+
+<!--ARCADE EMBED START--><div style="position: relative; padding-bottom: calc(56.25% + 41px); height: 0px; width: 100%;"><iframe src="https://demo.arcade.software/VOEd9Xf8aRVQ4OdDIasz?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true" title="Automating CI/CD pipelines with Lightwell + Red Hat Ansible" frameborder="0" loading="lazy" webkitallowfullscreen mozallowfullscreen allowfullscreen allow="clipboard-write; autoplay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" ></iframe></div><!--ARCADE EMBED END-->
 
 ## Prerequisites
 
@@ -379,10 +384,4 @@ In the AAP Controller UI navigate to **Jobs**. Confirm successful executions for
 
 This solution closes the manual gap between CVE disclosure and remediation by connecting Lightwell's security intelligence feed to Red Hat Trusted Profile Analyzer's SBOM inventory through an event-driven pipeline built on Ansible. When a CVE is announced, EDA routes the event to the appropriate AAP workflow -- whether that is correlating the CVE against SBOMs to identify blast radius, patching OS packages via `dnf`, or triggering a container image rebuild through Gitea CI/CD. Each pipeline stage is governed by AAP, providing RBAC, audit trails, and approval gates. The maturity path moves from SBOM visibility with manual patching through approval-gated automation to fully policy-driven remediation, giving security and platform teams a clear path to reducing mean-time-to-remediation without sacrificing governance.
 
-## Related Guides
-
-- [Automated CVE Response and Compliance Verification with CME](README-CME.md) -- complement the Lightwell pipeline with CVSS attenuation scoring and 118 compliance-as-code controls
-- [Automated Brute-Force Remediation with Event-Driven Ansible](README-BruteForce-AAP.md) -- EDA-driven credential revocation for active attacks
-- [Zero Trust Architecture with Ansible Automation Platform](README-ZTA.md) -- the broader security architecture this pipeline fits within
-- [High Availability and Disaster Recovery for AAP on OpenShift](README-AAP-HA-DR-OpenShift.md) -- harden the AAP platform running this pipeline
 {% endraw %}

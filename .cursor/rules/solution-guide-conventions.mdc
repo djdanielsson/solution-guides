@@ -85,7 +85,7 @@ All solution guides must follow the framework in `README-best-practices.md`. The
 6. **[Topic] Workflow** — Architecture diagrams, narrative walkthrough.
 7. **Solution Walkthrough** — Step-by-step technical depth with featured code.
 8. **Validation** — Concrete test, expected output, troubleshooting table.
-9. **Maturity Path, Summary, and Related Guides** — Crawl/Walk/Run, then Summary (wraps up the guide), then Related Guides (call to action for what to read next). Summary always comes before Related Guides.
+9. **Maturity Path and Summary** (Solution Guides) / **Day-2 Operations** then optional **Next Steps** (Implementation Guides). Call to action is **Next Steps** only (trial, consulting, training, or equivalent). Do not add a Related Guides section on Solution or Implementation Guides.
 
 Key non-negotiables:
 
@@ -113,7 +113,7 @@ When reviewing or grading solution guides, use the weighted rubric from `README-
 
 Score each category 1-5. Multiply by weight for a final score out of 10. Any category below 3 means revise before publishing.
 
-Apply category-aware adjustments for AIOps, Network automation, and AIOps Use Case pages (see "Scoring by Solution Category" in `README-best-practices.md`). Do not penalize Network automation guides for lacking AI components.
+Apply category-aware adjustments for AIOps, Network automation, multi-use-case Solution Guides, **Foundational Solution Guides**, and AIOps Use Case pages (see "Scoring by Solution Category" in `README-best-practices.md`). Foundational is a Solution Guide subclass (journey + use-case hub) -- score with the Foundational row; do not invent a third framework. Do not penalize Network automation guides for lacking AI components.
 
 When writing a review:
 1. List **Strengths** (what the guide does well).

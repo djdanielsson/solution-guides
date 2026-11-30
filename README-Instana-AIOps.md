@@ -58,7 +58,7 @@ Red Hat Ansible Automation Platform solves this by turning your existing automat
 [IBM Instana Observability](https://www.ibm.com/products/instana) is a full-stack observability platform that provides the intelligent detection feeding AAP's automation layer:
 
 - **Zero-config auto-discovery** of [300+ technologies](https://www.ibm.com/products/instana/supported-technologies) -- application runtimes, databases, messaging systems, Kubernetes clusters, and infrastructure -- without manual agent configuration
-- **[Probable Root Cause](https://www.ibm.com/blog/probable-root-cause-accelerating-incident-remediation-with-causal-ai/)** -- uses causal AI and differential observability to identify *why* something broke, not just *that* it broke, giving AAP the context needed to choose the right remediation
+- **[Probable Root Cause](https://www.ibm.com/new/product-blog/probable-root-cause-accelerating-incident-remediation-with-causal-ai)** -- uses causal AI and differential observability to identify *why* something broke, not just *that* it broke, giving AAP the context needed to choose the right remediation
 - **[Smart Alerts](https://www.ibm.com/docs/en/instana-observability/current?topic=applications-smart-alerts)** with [adaptive thresholds](https://www.ibm.com/docs/en/instana-observability/1.0.313?topic=instana-adaptive-thresholds-in-smart-alerts) -- learns daily and weekly seasonality patterns to reduce false positives without manual threshold tuning
 - Three event types (**Change**, **Issue**, **Incident**) that map cleanly to EDA rulebook conditions
 
@@ -792,7 +792,7 @@ app-server-01.example.com : ok=4    changed=1    unreachable=0    failed=0
 
 | Maturity | Description | What to Build |
 |----------|-------------|---------------|
-| **Crawl** | Instana alerts forwarded to Event-Driven Ansible, which enriches and routes notifications -- no remediation, human decides. Ticket enrichment is the essential starting point -- every organization should have this in place before progressing further | Instana webhook -> EDA rulebook -> `run_job_template` that sends a notification (Slack, email, or ITSM ticket) with Incident context, Instana link, and optionally an AI-recommended job template with suggested variables so the operator has a ready-to-execute recommendation. This stage alone reduces triage time by giving on-call engineers everything they need to act in a single notification instead of manually correlating alerts across tools. For full ITSM enrichment, see the [ServiceNow ITSM Ticket Enrichment](https://access.redhat.com/articles/7127603) guide. |
+| **Crawl** | Instana alerts forwarded to Event-Driven Ansible, which enriches and routes notifications -- no remediation, human decides. Ticket enrichment is the essential starting point -- every organization should have this in place before progressing further | Instana webhook -> EDA rulebook -> `run_job_template` that sends a notification (Slack, email, or ITSM ticket) with Incident context, Instana link, and optionally an AI-recommended job template with suggested variables so the operator has a ready-to-execute recommendation. This stage alone reduces triage time by giving on-call engineers everything they need to act in a single notification instead of manually correlating alerts across tools. For full ITSM enrichment, see [ServiceNow ITSM automation with Ansible -- Use Case A](README-AIOps-ServiceNow.md#use-case-a-servicenow-itsm-ticket-enrichment). |
 | **Walk** | Event-Driven Ansible triggers automation controller job templates with a human approval gate before execution | Enable `ask_variables_on_launch` on job templates; use automation controller approval workflow nodes; operator reviews before remediation runs |
 | **Run** | Fully automated closed-loop: Instana detects -> Event-Driven Ansible triggers -> automation controller remediates -> Instana confirms resolution | Remove approval gates for well-understood failure patterns; add policy guardrails (e.g., max 3 auto-remediations per hour per service, business-hours-only for critical services) |
 
@@ -826,12 +826,6 @@ Start capturing these metrics before enabling automated remediation -- having a 
 >
 > Identify 3-5 metrics most relevant to your environment and begin capturing baselines during the Crawl stage. Organizations that define success metrics before enabling automation can demonstrate measurable impact within the first quarter.
 
-## Related Guides
-
-- [AIOps automation with Ansible](README-AIOps.md) -- the tool-agnostic AIOps pattern that this guide builds on
-- [AI Infrastructure automation with Ansible](README-IA.md) -- deploy the AI inference backend if using the optional LLM enrichment step
-- [Get started with EDA](https://access.redhat.com/articles/7136720) -- Event-Driven Ansible fundamentals for teams new to event-driven automation
-
 ## Sources
 
 ### Red Hat Ansible Automation Platform
@@ -859,7 +853,7 @@ Start capturing these metrics before enabling automated remediation -- having a 
 
 | Resource | What you get |
 |----------|-------------|
-| <a target="_blank" href="https://www.ibm.com/blog/probable-root-cause-accelerating-incident-remediation-with-causal-ai/">Probable Root Cause with Causal AI</a> | How Instana uses causal AI to surface probable root cause during incidents |
+| <a target="_blank" href="https://www.ibm.com/new/product-blog/probable-root-cause-accelerating-incident-remediation-with-causal-ai">Probable Root Cause with Causal AI</a> | How Instana uses causal AI to surface probable root cause during incidents |
 | <a target="_blank" href="https://www.ibm.com/new/announcements/achieving-operational-efficiency-through-instanas-intelligent-remediation">Intelligent Remediation</a> | Announcement of Instana's built-in remediation framework and how it pairs with Ansible |
 | <a target="_blank" href="https://www.ibm.com/new/announcements/use-agentic-ai-to-resolve-incidents-faster-with-ibm-instana-intelligent-incident-investigation">Intelligent Incident Investigation</a> | Agentic AI capabilities for faster incident triage inside Instana |
 

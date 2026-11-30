@@ -6,10 +6,6 @@ Browse all solution guides, filter by partner or type, and find contributing gui
 
 ---
 
-**Ansible Automation Platform Features**
-
-- [Get started with EDA (Ansible Rulebook) - Solution Guide](https://access.redhat.com/articles/7136720)
-
 **AI + Ansible Automation Platform**
 
 - [AI Infrastructure automation with Ansible - Solution Guide](https://ansible-tmm.github.io/solution-guides/README-IA)
@@ -20,17 +16,8 @@ Browse all solution guides, filter by partner or type, and find contributing gui
 - [AIOps automation with Ansible - Solution Guide](https://ansible-tmm.github.io/solution-guides/README-AIOps) (Foundational)
 - [AIOps with Splunk and Event-Driven Ansible - Solution Guide](https://ansible-tmm.github.io/solution-guides/README-AIOps-Splunk-ITSI)
 - [Automated Incident Remediation with IBM Instana - Solution Guide](https://ansible-tmm.github.io/solution-guides/README-Instana-AIOps)
-- [Unlock AIOps with ServiceNow LEAP and Ansible MCP server - Solution Guide](https://ansible-tmm.github.io/solution-guides/README-AIOps-ServiceNow)
+- [ServiceNow ITSM automation with Ansible - Solution Guide](https://ansible-tmm.github.io/solution-guides/README-AIOps-ServiceNow) (ticket enrichment and LEAP + MCP)
 
 **Infrastructure Automation**
 
 - [High-Availability AAP with EDB PostgreSQL Active-Passive DR - Solution Guide](https://ansible-tmm.github.io/solution-guides/README-EDB)
-
-**Network Automation with Ansible Automation Platform**
-
-- [Network Fact Gathering & Reporting - Solution Guide](https://access.redhat.com/articles/7123361)
-- [Network Back Up and Configuration - Solution Guide](https://access.redhat.com/articles/7123366)
-
-**ServiceNow ITSM Automation with Ansible Automation Platform**
-
-- [ServiceNow ITSM Ticket Enrichment Automation - Solution Guide](https://ansible-tmm.github.io/solution-guides/README-ServiceNow-ITSM)

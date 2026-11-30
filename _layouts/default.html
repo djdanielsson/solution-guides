@@ -113,6 +113,15 @@
     </script>
   </head>
   <body>
+    <!-- Upcoming event banner -->
+    <div id="reinvent-banner" class="reinvent-banner hidden">
+      <div class="reinvent-banner-content">
+        <div class="reinvent-banner-text">
+          <strong id="event-banner-text"></strong>
+        </div>
+        <button id="close-reinvent-banner" class="reinvent-banner-close" aria-label="Close banner">&times;</button>
+      </div>
+    </div>
     <script src="{{ '/assets/prism.js' | relative_url }}"></script>
     <script>
       Prism.languages['ansible-output'] = {
@@ -182,7 +191,7 @@
             <a class="header-link" href="{{ '/best-practices/' | relative_url }}">
               Best practices
             </a>
-            <a class="header-link" target="_new" id="open-issue-link" href="https://github.com/ansible-tmm/solution-guides/issues/new">
+            <a class="header-link" target="_blank" rel="noopener" id="open-issue-link" href="https://github.com/ansible-tmm/solution-guides/issues/new" data-guide-path="{{ page.path | default: '' | escape }}" data-guide-title="{{ page.title | default: page.name | default: 'AAP Guides' | escape }}">
               Open an issue
             </a>
             <button type="button" class="header-theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
@@ -241,6 +250,39 @@
     <!--[if !IE]><script>fixScale(document);</script><![endif]-->
 
     <!-- Code block enhancements (copy, labels, light theme) handled by code-blocks.js -->
+
+    <!-- Prefill GitHub issue with the guide page the reporter was on -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var link = document.getElementById('open-issue-link');
+        if (!link) return;
+
+        var guidePath = (link.getAttribute('data-guide-path') || '').trim();
+        var guideTitle = (link.getAttribute('data-guide-title') || '').trim();
+        var h1 = document.querySelector('.guide-header h1, h1');
+        if (h1 && h1.textContent) {
+          guideTitle = h1.textContent.replace(/\s+/g, ' ').trim() || guideTitle;
+        }
+        if (!guideTitle) guideTitle = document.title.replace(/\s*[|\u2013\-].*$/, '').trim() || 'AAP Guides';
+
+        var pageUrl = window.location.href.split('#')[0];
+        var issueTitle = guidePath
+          ? '[' + guidePath.replace(/^.*\//, '') + '] Feedback'
+          : '[AAP Guides] Feedback';
+        var body = [
+          '**Guide:** ' + guideTitle,
+          '**Page:** ' + pageUrl,
+          guidePath ? '**Source file:** `' + guidePath + '`' : null,
+          '',
+          '<!-- Describe the issue or suggestion below -->',
+          ''
+        ].filter(function (line) { return line !== null; }).join('\n');
+
+        link.href = 'https://github.com/ansible-tmm/solution-guides/issues/new'
+          + '?title=' + encodeURIComponent(issueTitle)
+          + '&body=' + encodeURIComponent(body);
+      });
+    </script>
 
     <!-- Hamburger menu toggle -->
     <script>
@@ -500,18 +542,63 @@
         }
       })();
     </script>
+
+    <!-- Upcoming event banner JavaScript -->
     <script>
-      (function() {
-        var link = document.getElementById('open-issue-link');
-        if (!link) return;
-        var base = link.href.split('?')[0];
-        var pageURL = window.location.href;
-        var pageName = window.location.pathname.split('/').pop().replace('.html', '').replace(/^index$/, '') || 'Solution Guides Index';
-        pageName = pageName.replace(/^README-/, '').replace(/-/g, ' ');
-        var title = encodeURIComponent('Feedback: ' + pageName);
-        var body = encodeURIComponent('**Page:** ' + pageURL + '\n\n---\n\n');
-        link.href = base + '?title=' + title + '&body=' + body;
-      })();
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.getElementById('reinvent-banner');
+        const bannerText = document.getElementById('event-banner-text');
+        const closeButton = document.getElementById('close-reinvent-banner');
+        if (!banner || !bannerText) return;
+        const now = new Date();
+
+        // AWS event Nov 30–Dec 4, 2026; show signup through end of Dec 4 ET
+        const events = [
+          {
+            id: 'aws-2026-11-30',
+            href: 'https://forms.gle/H8WZ73vvDEbwXZtt8',
+            label: 'Meet Red Hat Ansible at AWS',
+            detail: 'Nov 30 – Dec 4, 2026 · Sign up',
+            start: new Date('2026-11-20T00:00:00-05:00'),
+            end: new Date('2026-12-04T23:59:59-05:00')
+          }
+        ];
+
+        const activeEvent = events.find(function(event) {
+          return now >= event.start && now <= event.end;
+        });
+
+        if (!activeEvent) {
+          banner.classList.add('hidden');
+          return;
+        }
+
+        const dismissKey = 'reinvent-banner-dismissed-' + activeEvent.id;
+        if (localStorage.getItem(dismissKey) === 'true') {
+          banner.classList.add('hidden');
+          return;
+        }
+
+        bannerText.innerHTML =
+          '<a href="' + activeEvent.href + '" target="_blank" rel="noopener" style="color: white; text-decoration: underline;">' +
+          activeEvent.label +
+          '</a> — ' + activeEvent.detail;
+        banner.classList.remove('hidden');
+
+        if (closeButton) {
+          closeButton.addEventListener('click', function() {
+            banner.style.transition = 'transform 0.3s ease-out, opacity 0.3s ease-out';
+            banner.style.transform = 'translateY(-100%)';
+            banner.style.opacity = '0';
+
+            setTimeout(function() {
+              banner.classList.add('hidden');
+              localStorage.setItem(dismissKey, 'true');
+            }, 300);
+          });
+        }
+      });
     </script>
+
   </body>
 </html>

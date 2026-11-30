@@ -78,7 +78,7 @@ inline_edit: true
 </div>
 <section class="guide-types-tracks">
   <h2 id="solution-guide-categories" class="guide-types-tracks__title">Solution Guide categories</h2>
-  <p class="guide-type-panel__tracks-intro">Solution Guides are grouped into <strong>categories</strong> by domain: AIOps, Network automation, and Security automation. All categories use the same guide framework, validation expectations, and maturity path structure. Within a category, one guide may carry a <strong>Foundational</strong> badge -- start there before partner integrations (today: <a href="{{ '/README-AIOps' | relative_url }}">AIOps automation with Ansible</a>, including <a href="{{ '/README-AIOps' | relative_url }}#common-aiops-use-cases">six operational use cases</a> and Crawl/Walk/Run).</p>
+  <p class="guide-type-panel__tracks-intro">Solution Guides are grouped into <strong>categories</strong> by domain: AIOps, Network automation, Security automation, and Virtualization. All categories share the Solution Guide framework and maturity path. Within a category, one guide may carry a <strong>Foundational</strong> badge -- a Solution Guide subclass scored with adjusted expectations (journey narrative and use-case hub; YAML depth may be delegated). See <a href="{{ '/README-best-practices' | relative_url }}#24-foundational-solution-guides">Foundational Solution Guides</a> and the Foundational scoring row. Start there before partner integrations (AIOps, Network, Security, and Virtualization each have a foundational entry; AIOps includes <a href="{{ '/README-AIOps' | relative_url }}#common-aiops-use-cases">six operational use cases</a>, Network includes <a href="{{ '/network-use-cases' | relative_url }}">nine NetOps use cases</a>, Security includes <a href="{{ '/security-use-cases' | relative_url }}">eight Crawl/Walk/Run use cases</a>, and Virtualization includes <a href="{{ '/virtualization-use-cases' | relative_url }}">nine Migration-to-Day-2 use cases</a>).</p>
 
   <div class="guide-type-tracks">
     <article class="guide-type-track guide-type-track--aiops">
@@ -92,7 +92,7 @@ inline_edit: true
         <div class="guide-type-track__pills">
           <a href="{{ '/README-AIOps' | relative_url }}" class="guide-type-example-pill">AIOps automation with Ansible</a>
           <a href="{{ '/README-AIOps-Splunk-ITSI' | relative_url }}" class="guide-type-example-pill">AIOps with Splunk and Event-Driven Ansible</a>
-          <a href="{{ '/README-AIOps-ServiceNow' | relative_url }}" class="guide-type-example-pill">Unlock AIOps with ServiceNow LEAP and Ansible MCP server</a>
+          <a href="{{ '/README-AIOps-ServiceNow' | relative_url }}" class="guide-type-example-pill">ServiceNow ITSM automation with Ansible</a>
         </div>
       </div>
     </article>
@@ -106,8 +106,8 @@ inline_edit: true
       <div class="guide-type-track__examples">
         <span class="guide-type-track__examples-label">Examples</span>
         <div class="guide-type-track__pills">
-          <a href="{{ '/README-NetBox-WAN-EDA-Failover' | relative_url }}" class="guide-type-example-pill">Event-driven WAN circuit failover with NetBox and AAP</a>
-          <a href="{{ '/README-NetBox-SoT-EDA-Config' | relative_url }}" class="guide-type-example-pill">Event-driven network source of truth with NetBox and AAP</a>
+          <a href="{{ '/README-Network-Automation' | relative_url }}" class="guide-type-example-pill">Network automation with Ansible</a>
+          <a href="{{ '/README-NetBox-EDA' | relative_url }}" class="guide-type-example-pill">Event-driven network automation with NetBox and AAP</a>
         </div>
       </div>
     </article>
@@ -117,13 +117,29 @@ inline_edit: true
         <span class="guide-type-track__badge">Security</span>
         <h3 id="security-automation" class="guide-type-track__title"><a href="{{ '/' | relative_url }}#security-automation">Security automation</a></h3>
       </div>
-      <p class="guide-type-track__body">Partner integrations for <strong>security response, compliance, and threat mitigation</strong> with Ansible Automation Platform. Use these when security events should trigger governed execution.</p>
+      <p class="guide-type-track__body">Partner integrations for <strong>security response, compliance, and threat mitigation</strong> with Ansible Automation Platform. Start with the foundational Crawl/Walk/Run reference and <a href="{{ '/security-use-cases' | relative_url }}">eight security use cases</a>, then open partner guides when SIEM, vulnerability, runtime, or compliance events should trigger governed execution.</p>
       <div class="guide-type-track__examples">
         <span class="guide-type-track__examples-label">Examples</span>
         <div class="guide-type-track__pills">
+          <a href="{{ '/README-Security-Automation' | relative_url }}" class="guide-type-example-pill">Security automation with Ansible</a>
           <a href="{{ '/README-Falco-runtime-mitigation' | relative_url }}" class="guide-type-example-pill">Automated runtime mitigation for Linux OT hosts</a>
           <a href="{{ '/README-CME' | relative_url }}" class="guide-type-example-pill">CVE response and compliance verification with CME</a>
           <a href="{{ '/README-STIG-CIS-compliance' | relative_url }}" class="guide-type-example-pill">RHEL 9 STIG and CIS compliance scanning</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="guide-type-track guide-type-track--virtualization">
+      <div class="guide-type-track__header">
+        <span class="guide-type-track__badge">Virtualization</span>
+        <h3 id="virtualization" class="guide-type-track__title"><a href="{{ '/' | relative_url }}#virtualization">Virtualization</a></h3>
+      </div>
+      <p class="guide-type-track__body">Guides for <strong>migration through day-2 VM operations</strong> with Ansible Automation Platform and OpenShift Virtualization. Start with the foundational Crawl/Walk/Run reference and <a href="{{ '/virtualization-use-cases' | relative_url }}">nine virtualization use cases</a>, then open deeper guides when MTV orchestration or platform/guest health should trigger governed remediations.</p>
+      <div class="guide-type-track__examples">
+        <span class="guide-type-track__examples-label">Examples</span>
+        <div class="guide-type-track__pills">
+          <a href="{{ '/README-Virtualization' | relative_url }}" class="guide-type-example-pill">Virtualization automation with Ansible</a>
+          <a href="{{ '/README-Self-Healing-VMs-OpenShift' | relative_url }}" class="guide-type-example-pill">Self-healing VMs on OpenShift</a>
         </div>
       </div>
     </article>

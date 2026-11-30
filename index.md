@@ -30,13 +30,16 @@ patternfly: true
     <div class="cards-sidebar__section">
       <h4 class="cards-sidebar__title">Categories</h4>
       <label class="cards-sidebar__checkbox cards-sidebar__checkbox--track">
-        <input type="checkbox" value="aiops"> AIOps
+        <input type="radio" name="guide-category" value="aiops"> AIOps
       </label>
       <label class="cards-sidebar__checkbox cards-sidebar__checkbox--track">
-        <input type="checkbox" value="network"> Network automation
+        <input type="radio" name="guide-category" value="network"> Network automation
       </label>
       <label class="cards-sidebar__checkbox cards-sidebar__checkbox--track">
-        <input type="checkbox" value="security"> Security automation
+        <input type="radio" name="guide-category" value="security"> Security automation
+      </label>
+      <label class="cards-sidebar__checkbox cards-sidebar__checkbox--track">
+        <input type="radio" name="guide-category" value="virtualization"> Virtualization
       </label>
     </div>
     <div class="cards-sidebar__section">
@@ -175,10 +178,10 @@ patternfly: true
             </span>
           </div>
           <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Unlock AIOps with ServiceNow LEAP and Ansible MCP server</h3>
+            <h3 class="pf-v6-c-card__title-text">ServiceNow ITSM automation with Ansible</h3>
           </div>
           <div class="pf-v6-c-card__body">
-            Cut incident MTTR from hours to minutes: LEAP identifies remediation opportunities, the Ansible MCP server surfaces approved playbooks, and governed execution closes incidents with full audit trail.
+            Enrich ServiceNow incidents with Red Hat Lightspeed CVE context, then unlock governed AIOps: LEAP maps opportunities, the Ansible MCP server surfaces approved playbooks, and AAP remediates with full audit trail.
           </div>
           <div class="pf-v6-c-card__footer">
             <span class="card-partner-logo-set">
@@ -217,7 +220,7 @@ patternfly: true
         </div>
       </a>
 
-      <a href="{{ '/README-AIOps-Windows-Cert-Rotation' | relative_url }}" class="card-link" data-tags="windows,aiops,solution,published">
+      <a href="{{ '/README-AIOps-Windows-Cert-Rotation' | relative_url }}" class="card-link" data-tags="windows,aiops,security,solution,published">
         <div class="pf-v6-c-card">
           <div class="pf-v6-c-card__header card-header--labels">
             <span class="pf-v6-c-label pf-m-green">
@@ -228,6 +231,9 @@ patternfly: true
             </span>
             <span class="pf-v6-c-label card-label-track card-label-track--aiops">
               <span class="pf-v6-c-label__content">AIOps</span>
+            </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--security">
+              <span class="pf-v6-c-label__content">Security</span>
             </span>
           </div>
           <div class="pf-v6-c-card__title">
@@ -399,10 +405,39 @@ patternfly: true
             <i class="fas fa-info-circle" aria-hidden="true"></i>
           </a>
         </div>
-        <p class="cards-track-section__intro">Network source of truth, configuration, and failover patterns. NetBox acts as inventory and intent, with Event-Driven Ansible where state changes should trigger governed execution.</p>
+        <p class="cards-track-section__intro">Network source of truth, configuration, and failover patterns. Start with the foundational guide below, then explore NetBox, Gluware, and related partner guides. Event-Driven Ansible applies where state changes should trigger governed execution.</p>
+        <a href="{{ '/README-Network-Automation' | relative_url }}" id="network-foundational-hero" class="card-link card-link--foundational-hero" data-tags="network,solution,foundational,wip">
+          <div class="pf-v6-c-card card-foundational card-foundational--hero">
+            <div class="pf-v6-c-card__header card-header--labels">
+              <span class="pf-v6-c-label pf-m-orange">
+                <span class="pf-v6-c-label__content">
+                  <i class="fas fa-exclamation-triangle pf-v6-c-label__icon"></i>
+                  Work in Progress
+                </span>
+              </span>
+              <span class="pf-v6-c-label pf-m-green">
+                <span class="pf-v6-c-label__content">
+                  <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
+                  Solution Guide
+                </span>
+              </span>
+              <span class="pf-v6-c-label card-label-style card-label-style--foundational">
+                <span class="pf-v6-c-label__content">Foundational</span>
+              </span>
+            </div>
+            <div class="pf-v6-c-card__main card-foundational--hero__main">
+              <div class="pf-v6-c-card__title">
+                <h3 class="pf-v6-c-card__title-text">Network automation with Ansible</h3>
+              </div>
+              <div class="pf-v6-c-card__body">
+                Foundational NetOps as Code reference: nine use cases from backup and facts through SoT, compliance, health checks, NOS upgrades, Event-Driven Ansible troubleshooting, and device lifecycle. Start here before the guides below.
+              </div>
+            </div>
+          </div>
+        </a>
         <div class="pf-v6-l-gallery pf-m-gutter cards-gallery" id="network-gallery">
 
-      <a href="{{ '/README-NetBox-SoT-EDA-Config' | relative_url }}" class="card-link" data-tags="netbox,network,solution,published">
+      <a href="{{ '/README-NetBox-EDA' | relative_url }}" class="card-link" data-tags="netbox,network,solution,published">
         <div class="pf-v6-c-card">
           <div class="pf-v6-c-card__header card-header--labels">
             <span class="pf-v6-c-label pf-m-green">
@@ -416,38 +451,10 @@ patternfly: true
             </span>
           </div>
           <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Event-Driven Network Source of Truth with NetBox and AAP</h3>
+            <h3 class="pf-v6-c-card__title-text">Event-Driven Network Automation with NetBox and AAP</h3>
           </div>
           <div class="pf-v6-c-card__body">
-            Dynamic inventory from NetBox, event-driven NTP and banner configuration via config contexts and EDA webhooks, and zero-touch device provisioning workflows.
-          </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--netbox">
-              <img src="{{ '/assets/images/logos/logo_netboxlabs_dark_teal-scaled.png' | relative_url }}" alt="NetBox Labs" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/logo_netboxlabs_dark_teal-scaled-darkmode.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <a href="{{ '/README-NetBox-WAN-EDA-Failover' | relative_url }}" class="card-link" data-tags="netbox,network,solution,published">
-        <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header card-header--labels">
-            <span class="pf-v6-c-label pf-m-green">
-              <span class="pf-v6-c-label__content">
-                <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
-                Solution Guide
-              </span>
-            </span>
-            <span class="pf-v6-c-label card-label-track card-label-track--network">
-              <span class="pf-v6-c-label__content">Network</span>
-            </span>
-          </div>
-          <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Event-Driven WAN Circuit Failover with NetBox and AAP</h3>
-          </div>
-          <div class="pf-v6-c-card__body">
-            Event-driven WAN circuit failover using NetBox as the network source of truth, EDA for automated trigger, dynamic backup discovery, router reconfiguration, and automated incident reporting.
+            Keep devices aligned with NetBox as the source of truth -- dynamic inventory, event-driven NTP and banner config, and zero-touch provisioning -- then automate WAN circuit failover with backup discovery, router reconfiguration, and incident reports.
           </div>
           <div class="pf-v6-c-card__footer">
             <span class="card-partner-logo-set card-partner-logo-set--netbox">
@@ -486,13 +493,13 @@ patternfly: true
         </div>
       </a>
 
-      <a href="{{ '/README-AIOps-LogicMonitor' | relative_url }}" class="card-link" data-tags="logicmonitor,aiops,network,solution,wip">
+      <a href="{{ '/README-AIOps-LogicMonitor' | relative_url }}" class="card-link" data-tags="logicmonitor,aiops,network,solution,published">
         <div class="pf-v6-c-card">
           <div class="pf-v6-c-card__header card-header--labels">
-            <span class="pf-v6-c-label pf-m-orange">
+            <span class="pf-v6-c-label pf-m-green">
               <span class="pf-v6-c-label__content">
-                <i class="fas fa-exclamation-triangle pf-v6-c-label__icon"></i>
-                Work in Progress
+                <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
+                Solution Guide
               </span>
             </span>
             <span class="pf-v6-c-label card-label-track card-label-track--aiops">
@@ -506,7 +513,7 @@ patternfly: true
             <h3 class="pf-v6-c-card__title-text">Closed-Loop Network Remediation with LogicMonitor and Edwin AI</h3>
           </div>
           <div class="pf-v6-c-card__body">
-            A crawl-walk-run maturity model for closed-loop network remediation: LogicMonitor alerts trigger Event-Driven Ansible, progressing from a single BGP-reset job template, to Edwin AI-enriched branched workflows, to agentic remediation via the AAP MCP Server.
+            A crawl-walk-run maturity model for closed-loop network remediation: LogicMonitor Envision maps approved playbooks for manual execution, Edwin AI correlates alerts into Insights for operator-initiated automation, and validated procedures promote to rule-triggered EDA remediation with human approval before writes. Edwin AI chat complements the stages for conversational investigation.
           </div>
           <div class="pf-v6-c-card__footer">
             <span class="card-partner-logo-set card-partner-logo-set--logicmonitor">
@@ -526,36 +533,37 @@ patternfly: true
             <i class="fas fa-info-circle" aria-hidden="true"></i>
           </a>
         </div>
-        <p class="cards-track-section__intro">Automated security response, compliance enforcement, and threat mitigation using Ansible Automation Platform.</p>
-        <div class="pf-v6-l-gallery pf-m-gutter cards-gallery" id="security-gallery">
-
-      <a href="{{ '/README-Falco-runtime-mitigation' | relative_url }}" class="card-link" data-tags="security,solution,published">
-        <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header card-header--labels">
-            <span class="pf-v6-c-label pf-m-green">
-              <span class="pf-v6-c-label__content">
-                <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
-                Solution Guide
+        <p class="cards-track-section__intro">Automated security response, compliance enforcement, and threat mitigation using Ansible Automation Platform. Start with the foundational guide below, then explore SIEM, runtime, vulnerability, and compliance partner guides.</p>
+        <a href="{{ '/README-Security-Automation' | relative_url }}" id="security-foundational-hero" class="card-link card-link--foundational-hero" data-tags="security,solution,foundational,wip">
+          <div class="pf-v6-c-card card-foundational card-foundational--hero">
+            <div class="pf-v6-c-card__header card-header--labels">
+              <span class="pf-v6-c-label pf-m-orange">
+                <span class="pf-v6-c-label__content">
+                  <i class="fas fa-exclamation-triangle pf-v6-c-label__icon"></i>
+                  Work in Progress
+                </span>
               </span>
-            </span>
-            <span class="pf-v6-c-label card-label-track card-label-track--security">
-              <span class="pf-v6-c-label__content">Security</span>
-            </span>
+              <span class="pf-v6-c-label pf-m-green">
+                <span class="pf-v6-c-label__content">
+                  <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
+                  Solution Guide
+                </span>
+              </span>
+              <span class="pf-v6-c-label card-label-style card-label-style--foundational">
+                <span class="pf-v6-c-label__content">Foundational</span>
+              </span>
+            </div>
+            <div class="pf-v6-c-card__main card-foundational--hero__main">
+              <div class="pf-v6-c-card__title">
+                <h3 class="pf-v6-c-card__title-text">Security automation with Ansible</h3>
+              </div>
+              <div class="pf-v6-c-card__body">
+                Foundational Security automation in the AI era reference: eight use cases from compliance and exposure reporting through mitigation, hardening, Zero Trust deploy, orchestrated incident response, and orchestrated patching. Start here before the guides below.
+              </div>
+            </div>
           </div>
-          <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Automated runtime mitigation for Linux OT hosts</h3>
-          </div>
-          <div class="pf-v6-c-card__body">
-            Closed-loop automated enforcement architecture using Falco for runtime syscall monitoring and Event-Driven Ansible to dynamically apply MITRE ATT&CK mitigation policies.
-          </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--falco">
-              <img src="{{ '/assets/images/logos/falco-horizontal-color.svg' | relative_url }}" alt="Falco" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/falco-horizontal-color-dark.svg' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
-        </div>
-      </a>
+        </a>
+        <div class="pf-v6-l-gallery pf-m-gutter cards-gallery" id="security-gallery">
 
       <a href="{{ '/README-Satellite-CVE-Remediation' | relative_url }}" class="card-link" data-tags="redhat,security,solution,published">
         <div class="pf-v6-c-card">
@@ -585,7 +593,7 @@ patternfly: true
         </div>
       </a>
 
-      <a href="{{ '/README-BruteForce-AAP' | relative_url }}" class="card-link" data-tags="splunk,security,solution,published">
+      <a href="{{ '/README-Splunk-Security-EDA' | relative_url }}" class="card-link" data-tags="splunk,security,solution,published">
         <div class="pf-v6-c-card">
           <div class="pf-v6-c-card__header card-header--labels">
             <span class="pf-v6-c-label pf-m-green">
@@ -599,100 +607,15 @@ patternfly: true
             </span>
           </div>
           <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Automated Brute-Force Remediation with Event-Driven Ansible</h3>
+            <h3 class="pf-v6-c-card__title-text">Security automation with Splunk and Event-Driven Ansible</h3>
           </div>
           <div class="pf-v6-c-card__body">
-            Closed-loop brute-force containment: Splunk detects SSH authentication failures, EDA routes the alert to AAP, which revokes HashiCorp Vault database credentials and stops the compromised service in seconds.
+            Closed-loop security from Splunk alerts: revoke Vault credentials and stop compromised services on brute-force detection, contain CVEs with OPA-gated patching and compliance evidence, and manage Splunk ES correlation searches, findings, and response plans as code.
           </div>
           <div class="pf-v6-c-card__footer">
             <span class="card-partner-logo-set">
               <img src="{{ '/assets/images/logos/splunk-logo.png' | relative_url }}" alt="Splunk" class="card-partner-logo card-partner-logo--light">
               <img src="{{ '/assets/images/logos/splunk-logo-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <a href="{{ '/README-CVE-defend-contain-comply' | relative_url }}" class="card-link" data-tags="splunk,security,solution,published">
-        <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header card-header--labels">
-            <span class="pf-v6-c-label pf-m-green">
-              <span class="pf-v6-c-label__content">
-                <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
-                Solution Guide
-              </span>
-            </span>
-            <span class="pf-v6-c-label card-label-track card-label-track--security">
-              <span class="pf-v6-c-label__content">Security</span>
-            </span>
-          </div>
-          <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Automated CVE Response with Policy-Gated Patching and Compliance Evidence</h3>
-          </div>
-          <div class="pf-v6-c-card__body">
-            Three-phase automated CVE response. EDA contains the threat in seconds from a Splunk alert, OPA gates the patch with policy checks and human approval, then a compliance pipeline generates before/after evidence and a scanned container image.
-          </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set">
-              <img src="{{ '/assets/images/logos/splunk-logo.png' | relative_url }}" alt="Splunk" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/splunk-logo-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <a href="{{ '/README-Compliance-Governance-with-policy' | relative_url }}" class="card-link" data-tags="security,solution,published">
-        <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header card-header--labels">
-            <span class="pf-v6-c-label pf-m-green">
-              <span class="pf-v6-c-label__content">
-                <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
-                Solution Guide
-              </span>
-            </span>
-            <span class="pf-v6-c-label card-label-track card-label-track--security">
-              <span class="pf-v6-c-label__content">Security</span>
-            </span>
-          </div>
-          <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Enforcing Compliance and Network Governance</h3>
-          </div>
-          <div class="pf-v6-c-card__body">
-            Continuous compliance monitoring with EDA drift remediation, OPA contextual change-control gates (blast radius, change windows, ITSM tickets), and SPIFFE/SPIRE workload identity, with a full audit trail in AAP Controller.
-          </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--opa">
-              <img src="{{ '/assets/images/logos/opa.png' | relative_url }}" alt="Open Policy Agent" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/opa-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <a href="{{ '/README-ZTA-with-AAP' | relative_url }}" class="card-link" data-tags="security,solution,published">
-        <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header card-header--labels">
-            <span class="pf-v6-c-label pf-m-green">
-              <span class="pf-v6-c-label__content">
-                <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
-                Solution Guide
-              </span>
-            </span>
-            <span class="pf-v6-c-label card-label-track card-label-track--security">
-              <span class="pf-v6-c-label__content">Security</span>
-            </span>
-          </div>
-          <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Zero Trust Architecture Infrastructure with Ansible Automation Platform</h3>
-          </div>
-          <div class="pf-v6-c-card__body">
-            AAP 2.6 as the NIST SP 800-207 Policy Enforcement Point. Identity (IdM), policy (OPA), secrets (Vault), workload identity (SPIFFE/SPIRE), and network enforcement (Arista) wire into one auditable automation fabric.
-          </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--zero-trust">
-              <img src="{{ '/assets/images/logos/zero-trust.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--light" aria-hidden="true">
-              <img src="{{ '/assets/images/logos/zero-trust.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-              <span class="card-partner-logo-label">Zero Trust</span>
             </span>
           </div>
         </div>
@@ -721,34 +644,6 @@ patternfly: true
             <span class="card-partner-logo-set card-partner-logo-set--lightwell">
               <img src="{{ '/assets/images/logos/lightwell-logo.png' | relative_url }}" alt="IBM Lightwell" class="card-partner-logo card-partner-logo--light">
               <img src="{{ '/assets/images/logos/lightwell-logo-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <a href="{{ '/README-CME' | relative_url }}" class="card-link" data-tags="redhat,security,solution,published">
-        <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header card-header--labels">
-            <span class="pf-v6-c-label pf-m-green">
-              <span class="pf-v6-c-label__content">
-                <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
-                Solution Guide
-              </span>
-            </span>
-            <span class="pf-v6-c-label card-label-track card-label-track--security">
-              <span class="pf-v6-c-label__content">Security</span>
-            </span>
-          </div>
-          <div class="pf-v6-c-card__title">
-            <h3 class="pf-v6-c-card__title-text">Automated CVE Response and Compliance Verification with CME</h3>
-          </div>
-          <div class="pf-v6-c-card__body">
-            Automate the full CVE response lifecycle with 118 compliance-as-code controls. CME maps CVEs to defensive controls, verifies fleet posture, remediates automatically, and calculates CVSS score attenuation.
-          </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--rhel">
-              <img src="{{ '/assets/images/logos/rhel-logo.png' | relative_url }}" alt="Red Hat Enterprise Linux" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/rhel-logo-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
             </span>
           </div>
         </div>
@@ -812,6 +707,76 @@ patternfly: true
       </div>
       </div>
 
+      <div id="virtualization" class="cards-track-section">
+        <div class="cards-track-section__heading">
+          <h3 class="cards-track-section__title">Virtualization</h3>
+          <a href="{{ '/guide-types' | relative_url }}#virtualization" class="guide-section__info" data-tooltip="VM lifecycle and self-healing patterns with Ansible Automation Platform and OpenShift Virtualization." aria-label="Learn about Virtualization">
+            <i class="fas fa-info-circle" aria-hidden="true"></i>
+          </a>
+        </div>
+        <p class="cards-track-section__intro">Automate from migration to production on OpenShift Virtualization. Start with the foundational guide below, then explore event-driven remediation and related VM lifecycle guides.</p>
+        <a href="{{ '/README-Virtualization' | relative_url }}" id="virtualization-foundational-hero" class="card-link card-link--foundational-hero" data-tags="virtualization,solution,foundational,wip">
+          <div class="pf-v6-c-card card-foundational card-foundational--hero">
+            <div class="pf-v6-c-card__header card-header--labels">
+              <span class="pf-v6-c-label pf-m-orange">
+                <span class="pf-v6-c-label__content">
+                  <i class="fas fa-exclamation-triangle pf-v6-c-label__icon"></i>
+                  Work in Progress
+                </span>
+              </span>
+              <span class="pf-v6-c-label pf-m-green">
+                <span class="pf-v6-c-label__content">
+                  <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
+                  Solution Guide
+                </span>
+              </span>
+              <span class="pf-v6-c-label card-label-style card-label-style--foundational">
+                <span class="pf-v6-c-label__content">Foundational</span>
+              </span>
+            </div>
+            <div class="pf-v6-c-card__main card-foundational--hero__main">
+              <div class="pf-v6-c-card__title">
+                <h3 class="pf-v6-c-card__title-text">Virtualization automation with Ansible</h3>
+              </div>
+              <div class="pf-v6-c-card__body">
+                Foundational AAP for OpenShift Virtualization reference: nine use cases from VMware discovery and MTV orchestration through provisioning, snapshots, patching, lifecycle, and event-driven remediation. Start here before the guides below.
+              </div>
+            </div>
+          </div>
+        </a>
+        <div class="pf-v6-l-gallery pf-m-gutter cards-gallery" id="virtualization-gallery">
+
+      <a href="{{ '/README-Self-Healing-VMs-OpenShift' | relative_url }}" class="card-link" data-tags="redhat,virtualization,solution,wip">
+        <div class="pf-v6-c-card">
+          <div class="pf-v6-c-card__header card-header--labels">
+            <span class="pf-v6-c-label pf-m-orange">
+              <span class="pf-v6-c-label__content">
+                <i class="fas fa-wrench pf-v6-c-label__icon"></i>
+                Work in Progress
+              </span>
+            </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--virtualization">
+              <span class="pf-v6-c-label__content">Virtualization</span>
+            </span>
+          </div>
+          <div class="pf-v6-c-card__title">
+            <h3 class="pf-v6-c-card__title-text">Self-healing VMs on OpenShift</h3>
+          </div>
+          <div class="pf-v6-c-card__body">
+            Closed-loop VM recovery on OpenShift Virtualization: Event-Driven Ansible consumes health signals, Ansible Automation Platform runs governed remediations, and operators keep RBAC and approval gates.
+          </div>
+          <div class="pf-v6-c-card__footer">
+            <span class="card-partner-logo-set card-partner-logo-set--openshift">
+              <img src="{{ '/assets/images/logos/Logo-Red_Hat-OpenShift-A-Standard-RGB.Large_logo.jpeg' | relative_url }}" alt="Red Hat OpenShift" class="card-partner-logo card-partner-logo--light">
+              <img src="{{ '/assets/images/logos/Logo-Red_Hat-OpenShift-A-Reverse-RGB.Large_logo.jpeg' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
+            </span>
+          </div>
+        </div>
+      </a>
+
+        </div>
+      </div>
+
     </section>
 
     <section id="implementation-guides" class="cards-guide-section">
@@ -839,23 +804,20 @@ patternfly: true
           <div class="pf-v6-c-card__body">
             Multi-datacenter Active-Passive disaster recovery for Ansible Automation Platform using EDB Postgres Advanced Server and EDB Failover Manager with sub-5-minute RTO.
           </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set">
-              <img src="{{ '/assets/images/logos/edb.png' | relative_url }}" alt="EDB" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/edb-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
         </div>
       </a>
 
       <a href="{{ '/README-IA' | relative_url }}" class="card-link" data-tags="redhat,aiops,implementation,published">
         <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header">
+          <div class="pf-v6-c-card__header card-header--labels">
             <span class="pf-v6-c-label pf-m-blue">
               <span class="pf-v6-c-label__content">
                 <i class="fas fa-cogs pf-v6-c-label__icon"></i>
                 Implementation Guide
               </span>
+            </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--aiops">
+              <span class="pf-v6-c-label__content">AIOps</span>
             </span>
           </div>
           <div class="pf-v6-c-card__title">
@@ -864,23 +826,20 @@ patternfly: true
           <div class="pf-v6-c-card__body">
             Provision and configure Red Hat AI infrastructure, from GPU instances to serving models, using the infra.ai and redhat.ai collections.
           </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--redhat-ai">
-              <img src="{{ '/assets/images/logos/redhat-ai-logo.png' | relative_url }}" alt="Red Hat AI" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/redhat-ai-logo-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
         </div>
       </a>
 
       <a href="{{ '/README-Intelligent-Assistant-RHAIIS' | relative_url }}" class="card-link" data-tags="redhat,aiops,implementation,published">
         <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header">
+          <div class="pf-v6-c-card__header card-header--labels">
             <span class="pf-v6-c-label pf-m-blue">
               <span class="pf-v6-c-label__content">
                 <i class="fas fa-cogs pf-v6-c-label__icon"></i>
                 Implementation Guide
               </span>
+            </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--aiops">
+              <span class="pf-v6-c-label__content">AIOps</span>
             </span>
           </div>
           <div class="pf-v6-c-card__title">
@@ -889,23 +848,20 @@ patternfly: true
           <div class="pf-v6-c-card__body">
             Deploy and configure a self-hosted LLM using Red Hat AI Inference Server on RHEL with GPU acceleration to power the Automation intelligent assistant in AAP.
           </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--redhat-ai">
-              <img src="{{ '/assets/images/logos/redhat-ai-logo.png' | relative_url }}" alt="Red Hat AI" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/redhat-ai-logo-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
-          </div>
         </div>
       </a>
 
-      <a href="{{ '/README-Ansible-DevTools' | relative_url }}" class="card-link" data-tags="redhat,implementation,published">
+      <a href="{{ '/README-Ansible-DevTools' | relative_url }}" class="card-link" data-tags="redhat,aiops,implementation,published">
         <div class="pf-v6-c-card">
-          <div class="pf-v6-c-card__header">
+          <div class="pf-v6-c-card__header card-header--labels">
             <span class="pf-v6-c-label pf-m-blue">
               <span class="pf-v6-c-label__content">
                 <i class="fas fa-cogs pf-v6-c-label__icon"></i>
                 Implementation Guide
               </span>
+            </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--aiops">
+              <span class="pf-v6-c-label__content">AIOps</span>
             </span>
           </div>
           <div class="pf-v6-c-card__title">
@@ -913,13 +869,6 @@ patternfly: true
           </div>
           <div class="pf-v6-c-card__body">
             Standardize your automation developer experience across the organization using Ansible Development Tools, from individual uv/pip installs to enterprise-governed Dev Spaces with 5-minute onboarding.
-          </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--devtools">
-              <img src="{{ '/assets/images/logos/ansible-devtools-logo.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--light" aria-hidden="true">
-              <img src="{{ '/assets/images/logos/ansible-devtools-logo.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-              <span class="card-partner-logo-label">Ansible Content Tools</span>
-            </span>
           </div>
         </div>
       </a>
@@ -946,13 +895,6 @@ patternfly: true
           <div class="pf-v6-c-card__body">
             Tiered image layering strategy for Ansible Dev Spaces on OpenShift. Deliver governed, customizable development environments across multiple automation domains using standard BuildConfigs and ImageStreams.
           </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--devspaces">
-              <img src="{{ '/assets/images/logos/openshift-devspaces-logo.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--light" aria-hidden="true">
-              <img src="{{ '/assets/images/logos/openshift-devspaces-logo-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-              <span class="card-partner-logo-label">OpenShift Dev Spaces</span>
-            </span>
-          </div>
         </div>
       </a>
 
@@ -971,12 +913,6 @@ patternfly: true
           </div>
           <div class="pf-v6-c-card__body">
             Two-site active-passive disaster recovery for Ansible Automation Platform 2.7 on OpenShift using CloudNativePG cross-cluster replication, shared secrets, and controlled switchover procedures.
-          </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--cloudnativepg">
-              <img src="{{ '/assets/images/logos/cloud-native.png' | relative_url }}" alt="CloudNativePG" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/cloud-native-dark.svg' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-            </span>
           </div>
         </div>
       </a>
@@ -997,11 +933,93 @@ patternfly: true
           <div class="pf-v6-c-card__body">
             Three targeted autovacuum parameter changes, tested in order of impact, keep large AAP tables continuously clean at enterprise scale.
           </div>
-          <div class="pf-v6-c-card__footer">
-            <span class="card-partner-logo-set card-partner-logo-set--postgresql">
-              <img src="{{ '/assets/images/logos/postgresSQL.png' | relative_url }}" alt="PostgreSQL" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/postgresSQL_dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
+        </div>
+      </a>
+
+      <a href="{{ '/README-Falco-runtime-mitigation' | relative_url }}" class="card-link" data-tags="security,implementation,published">
+        <div class="pf-v6-c-card">
+          <div class="pf-v6-c-card__header card-header--labels">
+            <span class="pf-v6-c-label pf-m-blue">
+              <span class="pf-v6-c-label__content">
+                <i class="fas fa-cogs pf-v6-c-label__icon"></i>
+                Implementation Guide
+              </span>
             </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--security">
+              <span class="pf-v6-c-label__content">Security</span>
+            </span>
+          </div>
+          <div class="pf-v6-c-card__title">
+            <h3 class="pf-v6-c-card__title-text">Automated runtime mitigation for Linux OT hosts</h3>
+          </div>
+          <div class="pf-v6-c-card__body">
+            Closed-loop automated enforcement architecture using Falco for runtime syscall monitoring and Event-Driven Ansible to dynamically apply MITRE ATT&CK mitigation policies.
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ '/README-Compliance-Governance-with-policy' | relative_url }}" class="card-link" data-tags="security,implementation,published">
+        <div class="pf-v6-c-card">
+          <div class="pf-v6-c-card__header card-header--labels">
+            <span class="pf-v6-c-label pf-m-blue">
+              <span class="pf-v6-c-label__content">
+                <i class="fas fa-cogs pf-v6-c-label__icon"></i>
+                Implementation Guide
+              </span>
+            </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--security">
+              <span class="pf-v6-c-label__content">Security</span>
+            </span>
+          </div>
+          <div class="pf-v6-c-card__title">
+            <h3 class="pf-v6-c-card__title-text">Enforcing Compliance and Network Governance</h3>
+          </div>
+          <div class="pf-v6-c-card__body">
+            Continuous compliance monitoring with EDA drift remediation, OPA contextual change-control gates (blast radius, change windows, ITSM tickets), and SPIFFE/SPIRE workload identity, with a full audit trail in AAP Controller.
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ '/README-ZTA-with-AAP' | relative_url }}" class="card-link" data-tags="security,implementation,published">
+        <div class="pf-v6-c-card">
+          <div class="pf-v6-c-card__header card-header--labels">
+            <span class="pf-v6-c-label pf-m-blue">
+              <span class="pf-v6-c-label__content">
+                <i class="fas fa-cogs pf-v6-c-label__icon"></i>
+                Implementation Guide
+              </span>
+            </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--security">
+              <span class="pf-v6-c-label__content">Security</span>
+            </span>
+          </div>
+          <div class="pf-v6-c-card__title">
+            <h3 class="pf-v6-c-card__title-text">Zero Trust Architecture Infrastructure with Ansible Automation Platform</h3>
+          </div>
+          <div class="pf-v6-c-card__body">
+            AAP 2.6 as the NIST SP 800-207 Policy Enforcement Point. Identity (IdM), policy (OPA), secrets (Vault), workload identity (SPIFFE/SPIRE), and network enforcement (Arista) wire into one auditable automation fabric.
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ '/README-CME' | relative_url }}" class="card-link" data-tags="redhat,security,implementation,published">
+        <div class="pf-v6-c-card">
+          <div class="pf-v6-c-card__header card-header--labels">
+            <span class="pf-v6-c-label pf-m-blue">
+              <span class="pf-v6-c-label__content">
+                <i class="fas fa-cogs pf-v6-c-label__icon"></i>
+                Implementation Guide
+              </span>
+            </span>
+            <span class="pf-v6-c-label card-label-track card-label-track--security">
+              <span class="pf-v6-c-label__content">Security</span>
+            </span>
+          </div>
+          <div class="pf-v6-c-card__title">
+            <h3 class="pf-v6-c-card__title-text">Automated CVE Response and Compliance Verification with CME</h3>
+          </div>
+          <div class="pf-v6-c-card__body">
+            Automate the full CVE response lifecycle with 118 compliance-as-code controls. CME maps CVEs to defensive controls, verifies fleet posture, remediates automatically, and calculates CVSS score attenuation.
           </div>
         </div>
       </a>
@@ -1015,66 +1033,6 @@ patternfly: true
       <p>Writing a new guide? Start with the <a href="{{ '/best-practices/' | relative_url }}">Best Practices hub</a>. Choose the Solution Guide or Implementation Guide framework, scoring rubric, and starter template for your content type.</p>
     </div>
 
-    <details class="legacy-guides">
-      <summary>Legacy Solution Guides (Under Review)</summary>
-      <div class="legacy-guides__body">
-      <p class="legacy-guides__intro">These solution guides were published on access.redhat.com before this repository existed. They are being reviewed and will be migrated to the new format as full markdown guides.</p>
-      <div class="pf-v6-l-gallery cards-gallery legacy-guides__gallery">
-        <a href="{{ '/README-ServiceNow-ITSM' | relative_url }}" class="card-link" data-tags="servicenow,aiops,solution,published">
-          <div class="pf-v6-c-card">
-            <div class="pf-v6-c-card__title">
-              <h3 class="pf-v6-c-card__title-text">ServiceNow ITSM Ticket Enrichment</h3>
-            </div>
-            <div class="pf-v6-c-card__body">
-              Automate ServiceNow ticket creation and enrich incidents with CVE data from Red Hat Insights.
-            </div>
-            <div class="pf-v6-c-card__footer">
-              <span class="card-partner-logo-set">
-                <img src="{{ '/assets/images/logos/servicenow-logo.png' | relative_url }}" alt="ServiceNow" class="card-partner-logo card-partner-logo--light">
-                <img src="{{ '/assets/images/logos/servicenow-logo-dark.png' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
-              </span>
-            </div>
-          </div>
-        </a>
-        <a href="https://access.redhat.com/articles/7136720" class="card-link" target="_blank" data-tags="published">
-          <div class="pf-v6-c-card">
-            <div class="pf-v6-c-card__title">
-              <h3 class="pf-v6-c-card__title-text">Get started with EDA (Ansible Rulebook)</h3>
-            </div>
-            <div class="pf-v6-c-card__body">
-              Fundamentals of Event-Driven Ansible: rulebooks, event sources, conditions, and actions.
-            </div>
-          </div>
-        </a>
-        <a href="https://access.redhat.com/articles/7123366" class="card-link" target="_blank" data-tags="cisco,network,published">
-          <div class="pf-v6-c-card">
-            <div class="pf-v6-c-card__title">
-              <h3 class="pf-v6-c-card__title-text">Network Back Up and Configuration</h3>
-            </div>
-            <div class="pf-v6-c-card__body">
-              Backup, configure, and restore network devices using the network.backup validated content collection.
-            </div>
-            <div class="pf-v6-c-card__footer">
-              <span class="card-partner-tag">Cisco</span>
-            </div>
-          </div>
-        </a>
-        <a href="https://access.redhat.com/articles/7123361" class="card-link" target="_blank" data-tags="cisco,network,published">
-          <div class="pf-v6-c-card">
-            <div class="pf-v6-c-card__title">
-              <h3 class="pf-v6-c-card__title-text">Network Fact Gathering & Reporting</h3>
-            </div>
-            <div class="pf-v6-c-card__body">
-              Collect network device facts and export structured data for compliance reporting.
-            </div>
-            <div class="pf-v6-c-card__footer">
-              <span class="card-partner-tag">Cisco</span>
-            </div>
-          </div>
-        </a>
-      </div>
-      </div>
-    </details>
   </div>
 </div>
 
@@ -1092,15 +1050,46 @@ patternfly: true
   var wipCheckbox = document.querySelector('.cards-sidebar__checkbox--status input[value="wip"]');
   var cardsMain = document.querySelector('.cards-main');
   var solutionGuidesSection = document.getElementById('solution-guides');
-  var aiopsFoundationalHero = document.getElementById('aiops-foundational-hero');
   var sectionConfigs = [
-    { section: document.getElementById('aiops-solutions'), gallery: document.getElementById('aiops-gallery'), hero: aiopsFoundationalHero },
-    { section: document.getElementById('network-automation'), gallery: document.getElementById('network-gallery') },
-    { section: document.getElementById('security-automation'), gallery: document.getElementById('security-gallery') },
+    { section: document.getElementById('aiops-solutions'), gallery: document.getElementById('aiops-gallery'), hero: document.getElementById('aiops-foundational-hero') },
+    { section: document.getElementById('network-automation'), gallery: document.getElementById('network-gallery'), hero: document.getElementById('network-foundational-hero') },
+    { section: document.getElementById('security-automation'), gallery: document.getElementById('security-gallery'), hero: document.getElementById('security-foundational-hero') },
+    { section: document.getElementById('virtualization'), gallery: document.getElementById('virtualization-gallery'), hero: document.getElementById('virtualization-foundational-hero') },
     { section: document.getElementById('implementation-guides'), gallery: document.getElementById('implementation-gallery') }
   ];
+  var trackSectionIds = {
+    aiops: 'aiops-solutions',
+    network: 'network-automation',
+    security: 'security-automation',
+    virtualization: 'virtualization'
+  };
+  var solutionTrackOrder = ['aiops-solutions', 'network-automation', 'security-automation', 'virtualization']
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
 
   if (!headerInput) return;
+
+  function restoreTrackSectionOrder() {
+    if (!solutionGuidesSection || !solutionTrackOrder.length) return;
+    var heading = solutionGuidesSection.querySelector('.cards-guide-section__heading');
+    var anchor = heading || null;
+    solutionTrackOrder.forEach(function (el) {
+      if (anchor) {
+        solutionGuidesSection.insertBefore(el, anchor.nextSibling);
+        anchor = el;
+      } else {
+        solutionGuidesSection.appendChild(el);
+      }
+    });
+  }
+
+  function promoteHomeTrackSection(track) {
+    if (!solutionGuidesSection || !trackSectionIds[track]) return;
+    var home = document.getElementById(trackSectionIds[track]);
+    if (!home) return;
+    var heading = solutionGuidesSection.querySelector('.cards-guide-section__heading');
+    solutionGuidesSection.insertBefore(home, heading ? heading.nextSibling : solutionGuidesSection.firstChild);
+  }
 
   function getCardText(card) {
     var title = card.querySelector('.pf-v6-c-card__title-text');
@@ -1189,9 +1178,11 @@ patternfly: true
       var aiopsSection = document.getElementById('aiops-solutions');
       var networkSection = document.getElementById('network-automation');
       var securitySection = document.getElementById('security-automation');
+      var virtualizationSection = document.getElementById('virtualization');
       var solutionVisible = (aiopsSection && aiopsSection.style.display !== 'none')
         || (networkSection && networkSection.style.display !== 'none')
-        || (securitySection && securitySection.style.display !== 'none');
+        || (securitySection && securitySection.style.display !== 'none')
+        || (virtualizationSection && virtualizationSection.style.display !== 'none');
       solutionGuidesSection.style.display = solutionVisible ? '' : 'none';
     }
   }
@@ -1209,11 +1200,11 @@ patternfly: true
 
     allCards.forEach(function (card) {
       var cardTags = getCardTags(card);
-      var isSolutionGuide = cardTags.indexOf('solution') !== -1;
       var textMatch = !query || getCardText(card).indexOf(query) !== -1;
       var statusMatch = !activeStatus.length || activeStatus.some(function (s) { return cardTags.indexOf(s) !== -1; });
       var partnerMatch = !activePartners.length || activePartners.some(function (p) { return cardTags.indexOf(p) !== -1; });
-      var trackMatch = !activeTracks.length || !isSolutionGuide || activeTracks.some(function (t) { return cardTags.indexOf(t) !== -1; });
+      // Category filters apply to every card type (Solution and Implementation).
+      var trackMatch = !activeTracks.length || activeTracks.some(function (t) { return cardTags.indexOf(t) !== -1; });
       var show = textMatch && statusMatch && partnerMatch && trackMatch;
       card.style.display = show ? '' : 'none';
       if (show) {
@@ -1267,6 +1258,15 @@ patternfly: true
 
     if (cardsMain) {
       cardsMain.classList.toggle('cards-main--partner-filter', activePartners.length > 0);
+      cardsMain.classList.toggle('cards-main--category-filter', activeTracks.length > 0);
+    }
+
+    // Single category selected: put that category's foundational section first so
+    // cross-listed cards from earlier galleries (e.g. AIOps+Security) cannot sit above it.
+    if (activeTracks.length === 1) {
+      promoteHomeTrackSection(activeTracks[0]);
+    } else {
+      restoreTrackSectionOrder();
     }
   }
 
@@ -1276,8 +1276,19 @@ patternfly: true
     cb.addEventListener('change', filterCards);
   });
 
+  // Categories are radios (one at a time). Click the selected one again to clear it.
+  // Partners stay multi-select checkboxes.
   trackCheckboxes.forEach(function (cb) {
-    cb.addEventListener('change', filterCards);
+    cb.addEventListener('click', function () {
+      if (cb.getAttribute('data-selected') === 'true') {
+        cb.checked = false;
+        cb.removeAttribute('data-selected');
+      } else {
+        trackCheckboxes.forEach(function (other) { other.removeAttribute('data-selected'); });
+        if (cb.checked) cb.setAttribute('data-selected', 'true');
+      }
+      filterCards();
+    });
   });
 
   partnerCheckboxes.forEach(function (cb) {
@@ -1285,11 +1296,15 @@ patternfly: true
   });
 
   filterClearBtn.addEventListener('click', function () {
-    trackCheckboxes.forEach(function (cb) { cb.checked = false; });
+    trackCheckboxes.forEach(function (cb) {
+      cb.checked = false;
+      cb.removeAttribute('data-selected');
+    });
     partnerCheckboxes.forEach(function (cb) { cb.checked = false; });
     if (publishedCheckbox) publishedCheckbox.checked = true;
     if (wipCheckbox) wipCheckbox.checked = true;
     headerInput.value = '';
+    restoreTrackSectionOrder();
     filterCards();
   });
 

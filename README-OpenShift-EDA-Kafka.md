@@ -68,7 +68,7 @@ What makes up the solution?
 
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2638.png" width="20" style="vertical-align:text-bottom;"> **Red Hat OpenShift** as the source where API resource changes occur <a target="_blank" href="https://www.redhat.com/en/technologies/cloud-computing/openshift">[Link]</a>
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f300.png" width="20" style="vertical-align:text-bottom;"> **OpenShift Serverless (Knative Eventing)** to watch the API server and emit CloudEvents <a target="_blank" href="https://docs.redhat.com/en/documentation/red_hat_openshift_serverless/">[Link]</a>
-- <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e8.png" width="20" style="vertical-align:text-bottom;"> **Streams for Apache Kafka** as the durable event transport <a target="_blank" href="https://www.redhat.com/en/resources/amq-streams-datasheet">[Link]</a>
+- <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e8.png" width="20" style="vertical-align:text-bottom;"> **Streams for Apache Kafka** as the durable event transport <a target="_blank" href="https://access.redhat.com/products/streams-apache-kafka/">[Link]</a>
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4e1.png" width="20" style="vertical-align:text-bottom;"> **Event-Driven Ansible (EDA)** to consume Kafka topics and trigger automation <a target="_blank" href="https://www.redhat.com/en/technologies/management/ansible/event-driven-ansible">[Link]</a>
 - <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f501.png" width="20" style="vertical-align:text-bottom;"> **Ansible Automation Platform (AAP)** for orchestration <a target="_blank" href="https://www.redhat.com/en/technologies/management/ansible">[Link]</a>
 
@@ -1034,16 +1034,5 @@ localhost                  : ok=1    changed=0    unreachable=0    failed=0    s
 ## Summary
 
 This guide illustrated establishing a complete event pipeline from the OpenShift API to Event-Driven Ansible using Knative Eventing and Apache Kafka. Namespace lifecycle events -- creates, updates, and deletes -- are captured by an APIServerSource, published to a Kafka topic through a KafkaSink for durability and decoupling, and consumed by an EDA rulebook that triggers Automation Controller job templates on namespace creation and deletion. The pipeline logs every namespace event automatically, providing the foundation for adding governance actions, compliance validation, or integration with the AIOps self-healing architecture.
-
----
-
-<h2 id="related-guides"></h2>
-
-## Related Guides
-
-- **Full AIOps reference architecture:** See [AIOps automation with Ansible](README-AIOps.md) for curated remediation at Walk and [Self-healing infrastructure (use case 6)](README-AIOps-Use-Case-06-Self-Healing-Infrastructure.md#optional-appendix-workshop-multi-llm-pipeline-policy-governed-only) for optional **Automation code assistant** workshop Run depth with Kafka event consumption.
-- **Alternative event transport:** See [AIOps with AWS SQS and Event-Driven Ansible](README-SQS.md) for using AWS SQS instead of Kafka as the message queue.
-- **Another EDA pattern:** See [Event-Driven Network Source of Truth with NetBox and Ansible Automation Platform](README-NetBox-SoT-EDA-Config.md) for using EDA with webhooks instead of Kafka.
-- **New to Event-Driven Ansible?** See <a target="_blank" href="https://access.redhat.com/articles/7136720">Get started with EDA (Ansible Rulebook)</a> for the fundamentals.
 
 {% endraw %}

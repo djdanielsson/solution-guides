@@ -54,7 +54,7 @@ This guide demonstrates how to integrate the collection for three high-value net
 - **Network RPA** -- customizable, drag-and-drop workflow automation to orchestrate Gluware applications and third-party integrations for complex multi-step network operations.
 - **GluAPI** -- a comprehensive REST API that enables programmatic integration with external systems, including Ansible.
 
-<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" width="20" style="vertical-align:text-bottom;"> <a target="_blank" href="https://gluware.com/ansible">Gluware Ansible Certified Collection -- gluware.com</a>
+<img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4d6.png" width="20" style="vertical-align:text-bottom;"> <a target="_blank" href="https://gluware.com/ansible/">Gluware Ansible Certified Collection -- gluware.com</a>
 
 The **Gluware Ansible Certified Collection** bridges these two platforms. With 14 modules and 2 plugins, it allows Ansible playbooks to directly invoke Gluware operations -- device inventory sync, configuration snapshots, audit execution, OS upgrade workflows, config model deployments, and RPA workflow triggers -- as native Ansible tasks.
 
@@ -530,15 +530,6 @@ The three use cases in this guide represent the highest-value, highest-frequency
 - **Complex configuration deployments -- NAC (Use Case C)** enables safe, intent-driven deployment of complex configurations with pre-change backup, structured provisioning via Config Model, and post-change connectivity verification.
 
 Together, these workflows reduce manual toil, improve compliance posture, shrink change windows, and give network and operations teams a consistent, auditable, and scalable automation pipeline.
-
-## Related Guides
-
-- [AIOps automation with Ansible](README-AIOps.html) -- foundational AIOps reference architecture
-- [AIOps with Splunk and Event-Driven Ansible](README-AIOps-Splunk-ITSI.html) -- Splunk integration with EDA, including network OSPF scenario
-- <a target="_blank" href="https://access.redhat.com/articles/7123366">Network Backup and Configuration</a> -- KB article for network config management
-- <a target="_blank" href="https://access.redhat.com/articles/7123361">Network Fact Gathering and Reporting</a> -- KB article for network inventory and reporting
-- <a target="_blank" href="https://gluware.com/ansible">Gluware Ansible Certified Collection</a> -- Gluware partner page
-- <a target="_blank" href="https://gluware.com/platforms">Gluware Supported Platforms</a> -- vendor and OS coverage
 
 <span class="guide-closing-logo-set">
 <img class="guide-closing-logo guide-closing-logo--light" src="assets/images/logos/aap_logo.png" alt="Red Hat Ansible Automation Platform">
