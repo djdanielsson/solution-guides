@@ -579,8 +579,11 @@
       "url": "https://ansible-tmm.github.io/solution-guides/README-Security-Automation",
       "status": "wip",
       "type": "foundational",
-      "owner": "IPvSean",
-      "co_owners": [],
+      "owner": "nmartins0611",
+      "co_owners": [
+        "packermatt",
+        "trmcconn"
+      ],
       "parent": null,
       "children": [
         "README-Security-Use-Case-01-Compliance",
@@ -696,8 +699,10 @@
       "url": "https://ansible-tmm.github.io/solution-guides/README-Self-Healing-VMs-OpenShift",
       "status": "wip",
       "type": "solution",
-      "owner": "IPvSean",
-      "co_owners": [],
+      "owner": "rlopez133",
+      "co_owners": [
+        "ccydylo-stack"
+      ],
       "parent": null,
       "children": [],
       "redirects_to": null
@@ -708,8 +713,10 @@
       "url": "https://ansible-tmm.github.io/solution-guides/README-Virtualization",
       "status": "wip",
       "type": "foundational",
-      "owner": "IPvSean",
-      "co_owners": [],
+      "owner": "rlopez133",
+      "co_owners": [
+        "ccydylo-stack"
+      ],
       "parent": null,
       "children": [
         "README-Virtualization-Use-Case-01-Discover-and-Analyze",
