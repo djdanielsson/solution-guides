@@ -746,15 +746,9 @@ patternfly: true
           </a>
         </div>
         <p class="cards-track-section__intro">Automate from migration to production on OpenShift Virtualization. Start with the foundational guide below, then explore event-driven remediation and related VM lifecycle guides.</p>
-        <a href="{{ '/README-Virtualization' | relative_url }}" id="virtualization-foundational-hero" class="card-link card-link--foundational-hero" data-tags="virtualization,solution,foundational,wip">
+        <a href="{{ '/README-Virtualization' | relative_url }}" id="virtualization-foundational-hero" class="card-link card-link--foundational-hero" data-tags="virtualization,solution,foundational,published">
           <div class="pf-v6-c-card card-foundational card-foundational--hero">
             <div class="pf-v6-c-card__header card-header--labels">
-              <span class="pf-v6-c-label pf-m-orange">
-                <span class="pf-v6-c-label__content">
-                  <i class="fas fa-exclamation-triangle pf-v6-c-label__icon"></i>
-                  Work in Progress
-                </span>
-              </span>
               <span class="pf-v6-c-label pf-m-green">
                 <span class="pf-v6-c-label__content">
                   <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
@@ -777,13 +771,13 @@ patternfly: true
         </a>
         <div class="pf-v6-l-gallery pf-m-gutter cards-gallery" id="virtualization-gallery">
 
-      <a href="{{ '/README-Self-Healing-VMs-OpenShift' | relative_url }}" class="card-link" data-tags="redhat,virtualization,solution,wip">
+      <a href="{{ '/README-Self-Healing-VMs-OpenShift' | relative_url }}" class="card-link" data-tags="redhat,virtualization,solution,published">
         <div class="pf-v6-c-card">
           <div class="pf-v6-c-card__header card-header--labels">
-            <span class="pf-v6-c-label pf-m-orange">
+            <span class="pf-v6-c-label pf-m-green">
               <span class="pf-v6-c-label__content">
-                <i class="fas fa-wrench pf-v6-c-label__icon"></i>
-                Work in Progress
+                <i class="fas fa-check-circle pf-v6-c-label__icon"></i>
+                Solution Guide
               </span>
             </span>
             <span class="pf-v6-c-label card-label-track card-label-track--virtualization">
@@ -794,12 +788,11 @@ patternfly: true
             <h3 class="pf-v6-c-card__title-text">Self-healing VMs on OpenShift</h3>
           </div>
           <div class="pf-v6-c-card__body">
-            Closed-loop VM recovery on OpenShift Virtualization: Event-Driven Ansible consumes health signals, Ansible Automation Platform runs governed remediations, and operators keep RBAC and approval gates.
+            Closed-loop VM recovery on OpenShift Virtualization: Ansible Automation Platform turns health signals into governed remediations such as configuration re-apply, patching, and controlled restarts, with RBAC, approval gates, and snapshot rollback.
           </div>
           <div class="pf-v6-c-card__footer">
             <span class="card-partner-logo-set card-partner-logo-set--openshift">
-              <img src="{{ '/assets/images/logos/Logo-Red_Hat-OpenShift-A-Standard-RGB.Large_logo.jpeg' | relative_url }}" alt="Red Hat OpenShift" class="card-partner-logo card-partner-logo--light">
-              <img src="{{ '/assets/images/logos/Logo-Red_Hat-OpenShift-A-Reverse-RGB.Large_logo.jpeg' | relative_url }}" alt="" class="card-partner-logo card-partner-logo--dark" aria-hidden="true">
+              <img src="{{ '/assets/images/logos/openshift-icon.png' | relative_url }}" alt="Red Hat OpenShift" class="card-partner-logo">
             </span>
           </div>
         </div>
