@@ -9,7 +9,7 @@ permalink: /updates/
 </div>
 
 <!-- BEGIN:AUTO-UPDATES -->
-*Rolling window: 2026-11-21 to 2026-12-21. Regenerated weekly from git history.*
+*Rolling window: 2026-11-28 to 2026-12-28. Regenerated weekly from git history.*
 
 ### New guides
 
@@ -30,7 +30,6 @@ permalink: /updates/
 - [Intelligent Network Automation with Gluware and Ansible]({{ "/README-Gluware-Network-Automation" | relative_url }}): Publish the Gluware Network Automation Solution Guide.
 - [Using Event-Driven Ansible to Consume OpenShift API Resources With Kafka]({{ "/README-OpenShift-EDA-Kafka" | relative_url }}): Fix OpenShift EDA validation naming and callout typos.
 - [PQC Discovery: Crypto Agility Automated]({{ "/README-PQC-Discovery" | relative_url }}): docs: retitle the PQC guide to PQC Discovery: Crypto Agility Automated
-- [RHEL 9 STIG and CIS compliance scanning with Ansible]({{ "/README-STIG-CIS-compliance" | relative_url }}): Fix STIG guide page metadata
 - [Proactive Vulnerability Remediation with Satellite, Event-Driven Ansible, and Lightspeed On-Premises]({{ "/README-Satellite-CVE-Remediation" | relative_url }}): Address review findings on the Satellite CVE guide
 - [Security automation with Ansible]({{ "/README-Security-Automation" | relative_url }}): Address PR #144 review: catalog, redirect, rename, em dashes
 - [Compliance]({{ "/README-Security-Use-Case-01-Compliance" | relative_url }}): docs: retitle the PQC guide to PQC Discovery: Crypto Agility Automated
